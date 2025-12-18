@@ -112,8 +112,5 @@ Hawkins Console is more than just an incident management website — it’s an *
 
 ---
 
-## 📄 License
-This project is created for educational and portfolio purposes.
 
----
 
