@@ -1,0 +1,201 @@
+:root {
+  /* Classy Lab Palette */
+  --bg-color: #0b1015; /* Deep Slate */
+  --panel-bg: rgba(20, 30, 40, 0.7);
+  --text-primary: #e0f2fe;
+  --accent: #06b6d4; /* Cyan Glow */
+  --danger: #ef4444;
+  --border: 1px solid rgba(6, 182, 212, 0.3);
+  --font-main: 'Share Tech Mono', monospace;
+  
+  /* Animation Speeds */
+  --spore-speed: 60s;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  transition: all 1.5s ease-in-out; /* Slow, cinematic transition */
+  overflow-x: hidden;
+  background-image: 
+    linear-gradient(rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px; /* Grid Pattern */
+}
+
+/* --- UPSIDE DOWN THEME --- */
+body.upside-down {
+  --bg-color: #0f0505;
+  --panel-bg: rgba(40, 10, 10, 0.6);
+  --text-primary: #ffcece;
+  --accent: #ff0000;
+  --border: 1px solid rgba(255, 0, 0, 0.4);
+}
+
+/* The "Dandruff" (Spore) Effect */
+.spore-container {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 999;
+  transition: opacity 2s ease;
+}
+
+body.upside-down .spore-container {
+  opacity: 1;
+}
+
+.ash-1, .ash-2, .ash-3 {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: 
+      radial-gradient(2px 2px at 20px 30px, #fff, rgba(0,0,0,0)),
+      radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+      radial-gradient(2px 2px at 50px 160px, #fff, rgba(0,0,0,0)),
+      radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0)),
+      radial-gradient(2px 2px at 130px 80px, #fff, rgba(0,0,0,0));
+  background-size: 200px 200px;
+  animation: moveSpores linear infinite;
+}
+
+.ash-1 { animation-duration: 20s; opacity: 0.5; }
+.ash-2 { animation-duration: 35s; opacity: 0.3; background-size: 300px 300px; animation-direction: reverse; }
+.ash-3 { animation-duration: 50s; opacity: 0.2; background-size: 500px 500px; }
+
+@keyframes moveSpores {
+  from { transform: translateY(0); }
+  to { transform: translateY(-1000px); }
+}
+
+/* --- LAYOUT & COMPONENTS --- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  position: relative;
+  z-index: 10;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 20px;
+  border-bottom: var(--border);
+  margin-bottom: 40px;
+}
+
+h1 {
+  font-size: 3rem;
+  margin: 0;
+  letter-spacing: 4px;
+  text-shadow: 0 0 20px var(--accent);
+}
+
+.stats-bar {
+  font-size: 1.2rem;
+  opacity: 0.8;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+.filters { display: flex; gap: 15px; }
+
+/* Cinematic Input Fields */
+select, button, input, textarea {
+  background: var(--panel-bg);
+  border: var(--border);
+  color: var(--text-primary);
+  padding: 12px 24px;
+  font-family: var(--font-main);
+  font-size: 1rem;
+  text-transform: uppercase;
+  backdrop-filter: blur(5px);
+  outline: none;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: var(--accent);
+  color: #000;
+  box-shadow: 0 0 15px var(--accent);
+  cursor: pointer;
+}
+
+/* Grid & Cards */
+.grid-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background: var(--panel-bg);
+  border: var(--border);
+  padding: 25px;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 4px; height: 100%;
+  background: var(--accent);
+  opacity: 0.5;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+  border-color: var(--accent);
+}
+
+.card h3 { margin-top: 0; font-size: 1.5rem; }
+
+.badge {
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  border: 1px solid currentColor;
+  margin-right: 10px;
+  border-radius: 2px;
+}
+.badge.Critical { color: #ef4444; border-color: #ef4444; box-shadow: 0 0 8px #ef4444; }
+.badge.Medium { color: #f59e0b; border-color: #f59e0b; }
+.badge.Low { color: #10b981; border-color: #10b981; }
+
+/* Modals */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(8px);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: rgba(10, 15, 20, 0.95);
+  border: var(--border);
+  padding: 40px;
+  width: 600px;
+  max-width: 90%;
+  box-shadow: 0 0 50px rgba(0,0,0,0.8);
+  position: relative;
+}
+
+.modal-content h2 { border-bottom: var(--border); padding-bottom: 15px; margin-top: 0; }
+.modal-content form { display: flex; flex-direction: column; gap: 15px; }
+
+/* Utility */
+.blink { animation: blinker 1.5s linear infinite; color: var(--danger); }
+@keyframes blinker { 50% { opacity: 0; } }
+
